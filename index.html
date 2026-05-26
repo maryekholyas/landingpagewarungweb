@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Warung APPS · Premium Web App Catalog & Sandbox</title>
+  
+  <!-- Premium Google Fonts pairing -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dark-theme"> <!-- Dark theme by default for premium elegance -->
+
+  <!-- Top Glassmorphic Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="logo-area" id="logoBtn">
+        <div class="logo-icon">
+          <i class="fa-solid fa-crown gold-glow"></i>
+        </div>
+        <div class="logo-text">
+          Warung<span class="logo-span">APPS</span>
+          <span class="logo-badge">PREMIUM</span>
+        </div>
+      </div>
+      
+      <!-- Primary Navigation Tabs -->
+      <div class="nav-tabs">
+        <button class="tab-btn active" data-target="catalogSection">
+          <i class="fa-solid fa-store"></i> Katalog
+        </button>
+        <button class="tab-btn" data-target="subscriptionsSection">
+          <i class="fa-solid fa-layer-group"></i> Langganan Saya
+          <span class="badge-count" id="subCountBadge" style="display: none;">0</span>
+        </button>
+        <button class="tab-btn" data-target="developerSection">
+          <i class="fa-solid fa-code"></i> Konsol Developer
+        </button>
+      </div>
+
+      <!-- Action Area -->
+      <div class="nav-actions">
+        <!-- Light/Dark Mode Switcher -->
+        <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle Theme">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        
+        <!-- Wallet Token Badge -->
+        <div class="wallet-badge" id="walletBadgeBtn">
+          <i class="fa-solid fa-coins token-spin"></i>
+          <span class="token-val" id="balanceDisplay">0</span>
+          <span class="token-lbl">Token</span>
+        </div>
+        
+        <!-- Account Login Button -->
+        <button class="btn btn-premium-glow" id="loginBtn">
+          <i class="fa-solid fa-signature"></i> <span>Masuk</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Notification Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Hero Premium Section -->
+  <header class="hero-section" id="heroHeader">
+    <div class="hero-bg-blobs">
+      <div class="blob blob-purple"></div>
+      <div class="blob blob-gold"></div>
+    </div>
+    <div class="container hero-container">
+      <span class="hero-mini-tag"><i class="fa-solid fa-sparkles text-gold"></i> Premium Indonesian Web Ecosystem</span>
+      <h1 class="serif hero-title">Menghadirkan Keunggulan Aplikasi<br><em class="serif-italic">Siap Pakai Tanpa Kerumitan</em></h1>
+      <p class="hero-subtitle">
+        Ekosistem aplikasi web berkinerja tinggi yang dirancang khusus untuk mempercepat pertumbuhan bisnis UMKM, sekolah, lembaga sosial, dan korporasi. Langsung aktif dalam hitungan detik.
+      </p>
+      
+      <!-- Key Statistics Dashboard -->
+      <div class="hero-stats">
+        <div class="stat-card">
+          <span class="stat-num" id="statApps">24+</span>
+          <span class="stat-lbl">Katalog Aplikasi</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num">99.98%</span>
+          <span class="stat-lbl">Uptime Terjamin</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num" id="statUsers">2.4k+</span>
+          <span class="stat-lbl">Klien Aktif</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num">0s</span>
+          <span class="stat-lbl">Setup Teknis</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN VIEWPORT CONTAINER -->
+  <main class="main-content">
+    <div class="container">
+      
+      <!-- ================= CATALOG TAB SECTION ================= -->
+      <section class="tab-content-panel active" id="catalogSection">
+        
+        <!-- Search and Smart Filter Toolbar -->
+        <div class="filter-toolbar">
+          <div class="search-field-wrapper">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            <input type="text" id="searchInput" placeholder="Cari solusi digital bisnis Anda (misal: kasir, LMS, akuntansi)...">
+            <button class="clear-search-btn" id="clearSearchBtn" style="display: none;"><i class="fa-solid fa-xmark"></i></button>
+          </div>
+          
+          <div class="category-tabs" id="filterTabs">
+            <button class="category-chip active" data-cat="all">Semua Kategori</button>
+            <button class="category-chip" data-cat="umkm">UMKM & Ritel</button>
+            <button class="category-chip" data-cat="edu">Pendidikan</button>
+            <button class="category-chip" data-cat="hr">HR & Payroll</button>
+            <button class="category-chip" data-cat="finance">Keuangan & Akrual</button>
+            <button class="category-chip" data-cat="social">Sosial & Yayasan</button>
+            <button class="category-chip" data-cat="manage">Manajemen Proyek</button>
+          </div>
+          
+          <div class="sort-filter-group">
+            <div class="custom-select-wrapper">
+              <i class="fa-solid fa-arrow-down-wide-short select-icon"></i>
+              <select class="sort-select" id="sortSelect">
+                <option value="pop">Paling Populer</option>
+                <option value="rating">Rating Tertinggi</option>
+                <option value="priceAsc">Harga Terendah</option>
+                <option value="priceDesc">Harga Tertinggi</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Apps Catalog Grid -->
+        <div class="catalog-grid" id="appsList">
+          <!-- Dynamic Apps will be injected here via JavaScript -->
+        </div>
+
+        <!-- No Results Visual State -->
+        <div id="noResults" class="empty-state-card" style="display: none;">
+          <div class="empty-icon"><i class="fa-solid fa-hourglass-empty"></i></div>
+          <h3 class="serif empty-title">Aplikasi Tidak Ditemukan</h3>
+          <p class="empty-desc">Tidak ada aplikasi yang cocok dengan kata kunci atau filter Anda. Coba kata kunci yang lebih umum.</p>
+          <button class="btn btn-secondary" id="resetFiltersBtn">Reset Pencarian</button>
+        </div>
+      </section>
+
+      <!-- ================= MY SUBSCRIPTIONS TAB SECTION ================= -->
+      <section class="tab-content-panel" id="subscriptionsSection">
+        <div class="dashboard-header">
+          <div>
+            <h2 class="serif section-heading">Dasbor Langganan Aktif</h2>
+            <p class="section-subheading">Kendalikan dan operasikan aplikasi premium Anda secara langsung dalam ruang sandbox.</p>
+          </div>
+        </div>
+
+        <!-- Active Subscriptions Grid -->
+        <div class="catalog-grid" id="subscriptionsList">
+          <!-- Subscribed apps will be injected here -->
+        </div>
+
+        <!-- Subscriptions Empty State -->
+        <div id="noSubscriptions" class="empty-state-card">
+          <div class="empty-icon"><i class="fa-solid fa-box-open"></i></div>
+          <h3 class="serif empty-title">Belum Ada Langganan Aktif</h3>
+          <p class="empty-desc">Dapatkan lisensi instan menggunakan token Anda untuk mulai mengoperasikan aplikasi bisnis Anda di sini.</p>
+          <button class="btn btn-gold tab-trigger-btn" data-target="catalogSection">Jelajahi Katalog Aplikasi</button>
+        </div>
+      </section>
+
+      <!-- ================= DEVELOPER CONSOLE TAB SECTION ================= -->
+      <section class="tab-content-panel" id="developerSection">
+        <div class="dev-layout">
+          <!-- Developer Portal Intro and Submissions List -->
+          <div class="dev-info-panel">
+            <h2 class="serif section-heading">Konsol Mitra Developer</h2>
+            <p class="section-subheading">Bergabunglah dengan ekosistem kami. Distribusikan aplikasi web Anda ke ribuan klien potensial di Indonesia.</p>
+            
+            <div class="info-metric-card">
+              <div class="metric-icon"><i class="fa-solid fa-handshake-angle text-gold"></i></div>
+              <div>
+                <h4>Pendapatan Adil 90%</h4>
+                <p>Setiap penggunaan aplikasi akan dikonversi menjadi token yang langsung masuk ke akun pengembang Anda.</p>
+              </div>
+            </div>
+
+            <!-- List of Developer's Own Apps -->
+            <div class="my-apps-console">
+              <h3 class="serif console-title">Aplikasi Anda di Katalog</h3>
+              <div class="dev-apps-list" id="devAppsList">
+                <!-- User submitted apps will render here -->
+                <div class="no-dev-apps">Belum ada aplikasi yang Anda unggah. Silakan gunakan formulir untuk mendaftarkan aplikasi baru Anda.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Application Submission Form -->
+          <div class="dev-form-card">
+            <h3 class="serif form-card-title"><i class="fa-solid fa-paper-plane text-purple"></i> Daftarkan Aplikasi Web Baru</h3>
+            <form id="developerAppForm" class="elegant-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="appName"><i class="fa-solid fa-heading"></i> Nama Aplikasi *</label>
+                  <input type="text" id="appName" placeholder="Contoh: RestoPro Kasir" required>
+                </div>
+                <div class="form-group">
+                  <label for="appCategory"><i class="fa-solid fa-tags"></i> Kategori *</label>
+                  <select id="appCategory" required>
+                    <option value="umkm">UMKM & Ritel</option>
+                    <option value="edu">Pendidikan</option>
+                    <option value="hr">HR & Payroll</option>
+                    <option value="finance">Keuangan & Akrual</option>
+                    <option value="social">Sosial & Yayasan</option>
+                    <option value="manage">Manajemen Proyek</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="appIcon"><i class="fa-solid fa-icons"></i> Emoji Icon *</label>
+                  <input type="text" id="appIcon" placeholder="Contoh: 🍕, 🏨, 📱" required maxLength="4">
+                </div>
+                <div class="form-group">
+                  <label for="appPrice"><i class="fa-solid fa-coins"></i> Harga Bulanan (Token) *</label>
+                  <input type="number" id="appPrice" placeholder="Contoh: 150" min="10" max="1000" required>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="appDesc"><i class="fa-solid fa-file-invoice"></i> Deskripsi Singkat *</label>
+                <textarea id="appDesc" rows="3" placeholder="Jelaskan kegunaan utama aplikasi dalam 1-2 kalimat..." required></textarea>
+              </div>
+
+              <div class="form-group">
+                <label for="appFeatures"><i class="fa-solid fa-circle-check"></i> Fitur Utama * <span class="label-hint">(pisahkan dengan koma)</span></label>
+                <input type="text" id="appFeatures" placeholder="Contoh: Multi-cabang, Struk Thermal, QRIS Dinamis" required>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="appRating"><i class="fa-solid fa-star"></i> Rating Awal <span class="label-hint">(Opsional)</span></label>
+                  <input type="number" id="appRating" placeholder="4.8" min="1" max="5" step="0.1" value="4.8">
+                </div>
+                <div class="form-group">
+                  <label for="appCreator"><i class="fa-solid fa-user-gear"></i> Pengembang / Brand *</label>
+                  <input type="text" id="appCreator" placeholder="Contoh: CV. Digital Solusi" required>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-premium-glow btn-full">
+                <i class="fa-solid fa-circle-plus"></i> Publikasikan Aplikasi ke Toko
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ================= TOKEN PURCHASE SECTION (WALLET VIEW) ================= -->
+  <section class="token-store-section" id="tokenSection">
+    <div class="container">
+      <div class="token-store-grid">
+        <div class="store-info">
+          <span class="store-tag"><i class="fa-solid fa-wallet text-gold"></i> Warung Token System</span>
+          <h2 class="serif store-title">Lisensi Fleksibel.<br>Tanpa Biaya Tersembunyi.</h2>
+          <p class="store-desc">
+            Warung APPS beroperasi dengan sistem token terpadu. Isi ulang token akun Anda secara fleksibel, dan gunakan hanya untuk aplikasi yang benar-benar bisnis Anda butuhkan. Hentikan atau mulai langganan kapan saja.
+          </p>
+          
+          <div class="packs-container" id="tokenPacks">
+            <!-- Dynamic pack selection elements -->
+            <div class="pack-card active" data-token="100" data-price="45000">
+              <div class="pack-badge"><i class="fa-solid fa-bolt"></i> HEMAT</div>
+              <div class="pack-title">100 Token</div>
+              <div class="pack-price">Rp45.000</div>
+              <div class="pack-rate">1 Token ≈ Rp450</div>
+            </div>
+            
+            <div class="pack-card" data-token="250" data-price="99000">
+              <div class="pack-badge"><i class="fa-solid fa-star text-gold"></i> POPULER</div>
+              <div class="pack-title">250 Token</div>
+              <div class="pack-price">Rp99.000</div>
+              <div class="pack-rate">1 Token ≈ Rp396</div>
+            </div>
+            
+            <div class="pack-card" data-token="500" data-price="179000">
+              <div class="pack-badge"><i class="fa-solid fa-crown text-gold"></i> PRO</div>
+              <div class="pack-title">500 Token</div>
+              <div class="pack-price">Rp179.000</div>
+              <div class="pack-rate">1 Token ≈ Rp358</div>
+            </div>
+            
+            <div class="pack-card" data-token="1000" data-price="329000">
+              <div class="pack-badge"><i class="fa-solid fa-gem text-gold"></i> VIP</div>
+              <div class="pack-title">1.000 Token</div>
+              <div class="pack-price">Rp329.000</div>
+              <div class="pack-rate">1 Token ≈ Rp329</div>
+            </div>
+          </div>
+
+          <button class="btn btn-premium-glow btn-large" id="buyTokenBtn">
+            <i class="fa-solid fa-credit-card"></i> Isi Ulang Token Sekarang
+          </button>
+        </div>
+
+        <!-- Token Balance Showcase Card -->
+        <div class="store-wallet-card">
+          <div class="wallet-icon-large">
+            <i class="fa-solid fa-wallet"></i>
+          </div>
+          <div class="wallet-balance-indicator">
+            <span class="indicator-lbl">Saldo Akun Anda</span>
+            <span class="indicator-val" id="balanceValue">0</span>
+            <span class="indicator-unit">Token Aktif</span>
+          </div>
+          <div class="wallet-footer-info">
+            <p><i class="fa-solid fa-circle-info"></i> Token tidak memiliki batas kedaluwarsa selama akun Anda aktif.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TESTIMONIALS SECTION ================= -->
+  <section class="testimonials-section">
+    <div class="container">
+      <div class="testimonial-header">
+        <h2 class="serif testimonials-heading">Telah Dipercaya oleh Pemimpin Bisnis</h2>
+        <div class="divider"></div>
+      </div>
+      
+      <div class="testimonial-carousel">
+        <div class="testimonial-card">
+          <div class="quote-icon"><i class="fa-solid fa-quote-left"></i></div>
+          <p class="serif-italic quote-text">
+            "Sistem Warung APPS mengubah total cara operasional sekolah kami. EduSekolah LMS aktif seketika, bebas repot sewa server sendiri. Dan sistem token membuat alokasi dana sekolah sangat transparan."
+          </p>
+          <div class="author-area">
+            <div class="author-avatar"><i class="fa-solid fa-user-tie"></i></div>
+            <div>
+              <span class="author-name">Sari Handayani, M.Pd.</span>
+              <span class="author-role">Kepala Sekolah SDN Harapan Bangsa</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer-section">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <div class="logo-area">
+            <div class="logo-icon"><i class="fa-solid fa-crown text-gold"></i></div>
+            <div class="logo-text">Warung<span class="logo-span">APPS</span></div>
+          </div>
+          <p class="footer-brand-desc">
+            Pelopor ekosistem web aplikasi instan lokal di Indonesia. Menyediakan solusi siap guna untuk transformasi digital berkelas dunia.
+          </p>
+          <div class="social-links">
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Youtube"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+        </div>
+        
+        <div class="footer-links-col">
+          <h4>Kategori Solusi</h4>
+          <a href="#">UMKM & Ritel Digital</a>
+          <a href="#">Pendidikan Modern</a>
+          <a href="#">Keuangan & Akuntansi</a>
+          <a href="#">HR, Payroll & Absensi</a>
+        </div>
+        
+        <div class="footer-links-col">
+          <h4>Ekosistem Mitra</h4>
+          <a href="#">Sistem Token Warung</a>
+          <a href="#">Developer SDK & API</a>
+          <a href="#">Pendaftaran Mitra</a>
+          <a href="#">Hubungi Customer Care</a>
+        </div>
+        
+        <div class="footer-links-col">
+          <h4>Kebijakan & Legalitas</h4>
+          <a href="#">Syarat & Ketentuan Layanan</a>
+          <a href="#">Kebijakan Privasi Klien</a>
+          <a href="#">Service Level Agreement</a>
+          <a href="#">Keamanan Infrastruktur</a>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; 2026 PT. Warung Nusa Digital Indonesia. Seluruh hak cipta dilindungi undang-undang.</p>
+        <p class="credit-tag">Dibuat dengan standar kualitas premium & keanggunan tingkat tinggi.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= DETAILED APP SLIDE-OUT DRAWER ================= -->
+  <div class="drawer-overlay" id="detailDrawerOverlay">
+    <div class="drawer-panel" id="detailDrawerPanel">
+      <button class="drawer-close-btn" id="closeDrawerBtn"><i class="fa-solid fa-xmark"></i></button>
+      
+      <div class="drawer-content" id="drawerContent">
+        <!-- Dynanmic App Detail Content will be injected here via JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= PAYMENT CHECKOUT DRAWER ================= -->
+  <div class="drawer-overlay" id="checkoutDrawerOverlay">
+    <div class="drawer-panel checkout-panel" id="checkoutDrawerPanel">
+      <button class="drawer-close-btn" id="closeCheckoutBtn"><i class="fa-solid fa-xmark"></i></button>
+      
+      <div class="drawer-content">
+        <h3 class="serif checkout-title"><i class="fa-solid fa-cart-shopping text-gold"></i> Konfirmasi Pembelian Token</h3>
+        <p class="checkout-sub">Selesaikan transaksi pembayaran di bawah ini untuk mengisi ulang dompet token Anda secara instan.</p>
+        
+        <div class="order-summary-box">
+          <div class="summary-row">
+            <span>Paket Pembelian</span>
+            <strong id="checkoutPackName">250 Token</strong>
+          </div>
+          <div class="summary-row">
+            <span>Metode Pembayaran</span>
+            <span>QRIS Dinamis / Virtual Account</span>
+          </div>
+          <div class="summary-row total-row">
+            <span>Total Pembayaran</span>
+            <strong class="text-gold" id="checkoutPackPrice">Rp99.000</strong>
+          </div>
+        </div>
+
+        <!-- Payment Method Toggle Tabs -->
+        <div class="payment-methods-tabs">
+          <button class="pay-method-btn active" data-method="qris">
+            <i class="fa-solid fa-qrcode"></i> QRIS Dinamis
+          </button>
+          <button class="pay-method-btn" data-method="va">
+            <i class="fa-solid fa-building-columns"></i> Virtual Account
+          </button>
+        </div>
+
+        <!-- QRIS Payment Details -->
+        <div class="payment-method-details active" id="method-qris">
+          <div class="qris-card-wrapper">
+            <div class="qris-logo-header">
+              <span class="qris-lbl">QRIS</span>
+              <span class="gpn-lbl">GPN</span>
+            </div>
+            
+            <!-- Styled CSS/SVG QRIS Container -->
+            <div class="qris-qrcode-box">
+              <svg viewBox="0 0 100 100" class="qris-vector">
+                <rect x="5" y="5" width="25" height="25" fill="none" stroke="currentColor" stroke-width="4"/>
+                <rect x="10" y="10" width="15" height="15" fill="currentColor"/>
+                <rect x="70" y="5" width="25" height="25" fill="none" stroke="currentColor" stroke-width="4"/>
+                <rect x="75" y="10" width="15" height="15" fill="currentColor"/>
+                <rect x="5" y="70" width="25" height="25" fill="none" stroke="currentColor" stroke-width="4"/>
+                <rect x="10" y="75" width="15" height="15" fill="currentColor"/>
+                <!-- QR details -->
+                <path d="M40,5 h10 v10 h-10 Z M55,5 h10 v5 h-10 Z M40,20 h5 v5 h-5 Z M50,25 h15 v5 h-15 Z M45,40 h10 v10 h-10 Z M15,45 h15 v5 h-15 Z M75,45 h15 v15 h-15 Z M40,60 h20 v5 h-20 Z M70,70 h5 v5 h-5 Z M85,75 h10 v15 h-10 Z M40,80 h15 v5 h-15 Z" fill="currentColor"/>
+              </svg>
+              <div class="qris-center-logo"><i class="fa-solid fa-crown text-purple"></i></div>
+            </div>
+            
+            <span class="qris-merchant">PT. WARUNG NUSA DIGITAL INDONESIA</span>
+            <span class="qris-tid">NMID: ID103002991029</span>
+          </div>
+          <p class="pay-hint"><i class="fa-solid fa-mobile-screen-button"></i> Buka aplikasi mobile banking atau e-wallet (GoPay, OVO, Dana, LinkAja, BCA, dll.) kemudian scan kode QR di atas.</p>
+        </div>
+
+        <!-- Virtual Account Payment Details -->
+        <div class="payment-method-details" id="method-va">
+          <div class="va-selector-grid">
+            <button class="va-bank-card active" data-bank="Mandiri">
+              <span class="bank-abbrev">MANDIRI</span>
+              <span class="bank-name">Mandiri VA</span>
+            </button>
+            <button class="va-bank-card" data-bank="BCA">
+              <span class="bank-abbrev">BCA</span>
+              <span class="bank-name">BCA Virtual Account</span>
+            </button>
+            <button class="va-bank-card" data-bank="BRI">
+              <span class="bank-abbrev">BRI</span>
+              <span class="bank-name">BRIVA</span>
+            </button>
+          </div>
+
+          <div class="va-number-box">
+            <span class="va-label"><span id="selectedBankVA">Mandiri</span> Virtual Account Number</span>
+            <div class="va-code-wrapper">
+              <strong id="vaNumberDisplay">8801902991827730</strong>
+              <button class="btn-copy-code" id="copyVaBtn" aria-label="Copy VA code"><i class="fa-solid fa-copy"></i></button>
+            </div>
+            <span class="va-inst">Nama Rekening: <strong>Warung Nusa Digital</strong></span>
+          </div>
+          <p class="pay-hint"><i class="fa-solid fa-circle-info"></i> Pembayaran dapat diselesaikan melalui ATM, Mobile Banking, atau Internet Banking.</p>
+        </div>
+
+        <!-- Simulation Progress & Triggers -->
+        <div class="payment-simulation-box">
+          <div class="sim-header">
+            <span>Simulasi Alur Pembayaran Digital</span>
+            <span class="badge-status-simulating" id="simStatusText">Menunggu Pembayaran...</span>
+          </div>
+          
+          <div class="simulation-progress-bar">
+            <div class="sim-progress-fill" id="simProgressFill"></div>
+          </div>
+          
+          <button class="btn btn-gold btn-full btn-sim-pay" id="simulatePaymentBtn">
+            <i class="fa-solid fa-circle-check"></i> Klik untuk Simulasikan Pembayaran Berhasil
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= FULLSCREEN INTERACTIVE SANDBOX MODAL ================= -->
+  <div class="sandbox-overlay" id="sandboxOverlay">
+    <div class="sandbox-window">
+      <!-- Sandbox Top Control Bar -->
+      <header class="sandbox-header">
+        <div class="sandbox-title-area">
+          <span class="sandbox-os-badge"><i class="fa-solid fa-terminal"></i> SANDBOX RUNTIME</span>
+          <h2 id="sandboxAppName">Aplikasi</h2>
+          <span class="sandbox-status-tag"><span class="pulse-dot"></span> LIVE IN-BROWSER</span>
+        </div>
+        
+        <div class="sandbox-actions">
+          <button class="btn btn-secondary btn-sm" id="restartSandboxBtn" title="Muat Ulang Sandbox">
+            <i class="fa-solid fa-rotate-right"></i> Restart
+          </button>
+          <button class="btn btn-danger btn-sm" id="closeSandboxBtn">
+            <i class="fa-solid fa-circle-xmark"></i> Keluar Sandbox
+          </button>
+        </div>
+      </header>
+
+      <!-- Sandbox Canvas Viewport -->
+      <div class="sandbox-viewport" id="sandboxViewport">
+        <!-- Interactive simulators will be loaded dynamically here via JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Import Main Application Logic -->
+  <script src="app.js"></script>
+</body>
+</html>
